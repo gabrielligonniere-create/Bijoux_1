@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA | Bijoux d'Art Contemporain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#f7f3ed',
+                        sand: '#e8ddd0',
+                        terracotta: '#c4703f',
+                        burnt: '#a0522d',
+                        forest: '#2d4a3e',
+                        midnight: '#1a1a2e',
+                        charcoal: '#2c2c2c',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #f7f3ed;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Bodoni Moda', serif;
+        }
+
+        /* CURSOR */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #c4703f;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, background 0.2s ease;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor.hovering {
+            transform: scale(2.5);
+            background: rgba(196, 112, 63, 0.15);
+        }
+
+        /* HORIZONTAL SCROLL MARQUEE */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* TEXT REVEAL */
+        .text-reveal {
+            clip-path: inset(0 100% 0 0);
+            animation: reveal 1s ease forwards;
+        }
+        @keyframes reveal {
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        /* IMAGE PARALLAX */
+        .img-parallax {
+            transition: transform 0.1s linear;
+        }
+
+        /* SPLIT SECTION */
+        .split-hover-left:hover ~ .split-img-right img,
+        .split-hover-left:hover ~ .split-img-right .overlay {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* ORGANIC SHAPE */
+        .organic-blob {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            66% { border-radius: 50% 50% 40% 60% / 40% 70% 50% 50%; }
+        }
+
+        /* STAGGER GRID */
+        .stagger-grid > *:nth-child(even) {
+            transform: translateY(60px);
+        }
+
+        /* HORIZONTAL LINE ANIMATION */
+        .line-grow {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .line-grow.visible {
+            width: 100%;
+        }
+
+        /* NAV */
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c4703f;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        a:hover .nav-dot { opacity: 1; }
+
+        /* PRODUCT HOVER */
+        .product-wrap:hover .product-image {
+            transform: scale(1.05) rotate(-1deg);
+        }
+        .product-wrap:hover .product-tag {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .product-image {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .product-tag {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-line {
+            height: 60px;
+            width: 1px;
+            background: linear-gradient(to bottom, #c4703f, transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.3; transform: scaleY(0.5); }
+        }
+
+        /* TESTIMONIAL CARD */
+        .testi-card {
+            background: linear-gradient(135deg, #fff 0%, #f7f3ed 100%);
+        }
+
+        /* FOOTER WAVE */
+        .footer-wave {
+            background: #2c2c2c;
+            clip-path: ellipse(80% 100% at 50% 100%);
+        }
+
+        /* MOBILE MENU */
+        .mobile-overlay {
+            clip-path: circle(0% at calc(100% - 40px) 40px);
+            transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .mobile-overlay.open {
+            clip-path: circle(150% at calc(100% - 40px) 40px);
+        }
+
+        /* HORIZONTAL RULE STYLED */
+        .hr-diamond {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hr-diamond::before,
+        .hr-diamond::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c4703f40, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="custom-cursor hidden lg:block" id="cursor"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 px-6 lg:px-16 py-6 flex justify-between items-center mix-blend-difference" id="mainNav">
+        <a href="#" class="text-white text-lg tracking-[0.15em] font-display font-bold uppercase">
+            Velora
+        </a>
+        <div class="hidden md:flex items-center gap-10 text-white text-[11px] uppercase tracking-[0.2em] font-light">
+            <a href="#univers" class="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                <span class="nav-dot"></span>L'Univers
+            </a>
+            <a href="#pieces" class="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                <span class="nav-dot"></span>Les Pièces
+            </a>
+            <a href="#atelier" class="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                <span class="nav-dot"></span>L'Atelier
+            </a>
+            <a href="#rendez-vous" class="flex items-center gap-2 bg-white text-charcoal px-5 py-2.5 rounded-full hover:bg-terracotta hover:text-white transition-all duration-300">
+                <span>Rendez-vous</span>
+            </a>
+        </div>
+        <button id="mobileToggle" class="md:hidden text-white z-[70] relative" aria-label="Menu">
+            <svg class="w-6 h-6" id="menuIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 18h16"/>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-overlay fixed inset-0 z-[60] bg-charcoal flex flex-col items-center justify-center gap-8">
+        <a href="#univers" class="mobile-nav-link text-3xl font-display text-cream tracking-wider">L'Univers</a>
+        <a href="#pieces" class="mobile-nav-link text-3xl font-display text-cream tracking-wider">Les Pièces</a>
+        <a href="#atelier" class="mobile-nav-link text-3xl font-display text-cream tracking-wider">L'Atelier</a>
+        <a href="#rendez-vous" class="mobile-nav-link text-xl uppercase tracking-[0.3em] text-terracotta mt-4 border border-terracotta px-8 py-3 rounded-full">Rendez-vous</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-end pb-20 lg:pb-32 overflow-hidden bg-charcoal">
+        <!-- Background composed image -->
+        <div class="absolute inset-0 grid grid-cols-3 gap-0 opacity-40">
+            <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&q=80&w=800"
+                     alt="" class="w-full h-full object-cover scale-110">
+            </div>
+            <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800"
+                     alt="" class="w-full h-full object-cover scale-110">
+            </div>
+            <div class="overflow-hidden hidden md:block">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800"
+                     alt="" class="w-full h-full object-cover scale-110">
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-charcoal/30"></div>
+
+        <!-- Organic accent blob -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-terracotta/10 organic-blob blur-3xl"></div>
+
+        <div class="relative z-10 container mx-auto px-6 lg:px-16">
+            <div class="max-w-5xl">
+                <p class="text-terracotta uppercase tracking-[0.5em] text-[10px] mb-6" data-aos="fade-up" data-aos-delay="200">
+                    Bijoux d'art · Pièces uniques · Paris
+                </p>
+                <h1 class="text-cream text-5xl md:text-7xl lg:text-[6.5rem] font-display leading-[0.95] mb-8" data-aos="fade-up" data-aos-delay="400">
+                    Le bijou comme<br>
+                    <span class="italic text-terracotta">geste artistique.</span>
+                </h1>
+                <p class="text-cream/50 max-w-lg text-sm leading-relaxed font-light mb-12" data-aos="fade-up" data-aos-delay="600">
+                    Des créations sculpturales façonnées à la main dans notre atelier parisien. Chaque pièce est une œuvre d'art à porter — organique, brutale, délicate.
+                </p>
+                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="800">
+                    <a href="#pieces" class="bg-cream text-charcoal px-8 py-4 rounded-full text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-terracotta hover:text-white transition-all duration-400">
+                        Voir les créations
+                    </a>
+                    <a href="#univers" class="border border-cream/20 text-cream px-8 py-4 rounded-full text-[11px] uppercase tracking-[0.2em] font-light hover:border-terracotta hover:text-terracotta transition-all duration-400">
+                        Notre histoire
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-10 right-6 lg:right-16 flex flex-col items-center gap-3">
+                <span class="text-cream/30 text-[9px] uppercase tracking-[0.2em] rotate-90 origin-center translate-x-4 -translate-y-8">Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE BANNER -->
+    <section class="py-5 bg-terracotta overflow-hidden">
+        <div class="marquee-track">
+            <span class="text-white/80 text-[11px] uppercase tracking-[0.4em] whitespace-nowrap px-12">✦ Fait main à Paris ✦ Or recyclé 18 carats ✦ Pierres éthiques ✦ Pièces uniques ✦ Créations sur-mesure ✦ Livraison mondiale ✦ Fait main à Paris ✦ Or recyclé 18 carats ✦ Pierres éthiques ✦ Pièces uniques ✦ Créations sur-mesure ✦ Livraison mondiale</span>
+            <span class="text-white/80 text-[11px] uppercase tracking-[0.4em] whitespace-nowrap px-12">✦ Fait main à Paris ✦ Or recyclé 18 carats ✦ Pierres éthiques ✦ Pièces uniques ✦ Créations sur-mesure ✦ Livraison mondiale ✦ Fait main à Paris ✦ Or recyclé 18 carats ✦ Pierres éthiques ✦ Pièces uniques ✦ Créations sur-mesure ✦ Livraison mondiale</span>
+        </div>
+    </section>
+
+    <!-- L'UNIVERS -->
+    <section id="univers" class="py-28 lg:py-40 px-6 lg:px-16">
+        <div class="container mx-auto">
+            <!-- Section intro -->
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+                <div class="lg:col-span-5 lg:sticky lg:top-32" data-aos="fade-right">
+                    <span class="inline-block bg-terracotta/10 text-terracotta px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-6">Notre philosophie</span>
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-display leading-[1.05] mb-8">
+                        Brut,<br>organique,<br><span class="italic text-terracotta">précieux.</span>
+                    </h2>
+                    <p class="text-charcoal/60 leading-relaxed mb-6 font-light">
+                        Chez Velora, nous croyons que la beauté réside dans l'imperfection maîtrisée. Nos bijoux sont des sculptures miniatures — inspirés par les formes de la nature, les textures de la terre, le mouvement de l'eau.
+                    </p>
+                    <p class="text-charcoal/40 text-sm leading-relaxed mb-10 font-light">
+                        Fondée en 2018 par la créatrice Camille Renoir, notre maison refuse la production de masse. Chaque pièce est pensée, dessinée et façonnée à la main dans notre atelier du 11ème arrondissement.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <p class="text-3xl font-display text-terracotta">248</p>
+                            <p class="text-[10px] uppercase tracking-widest text-charcoal/40 mt-1">Pièces créées</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-display text-terracotta">100%</p>
+                            <p class="text-[10px] uppercase tracking-widest text-charcoal/40 mt-1">Fait main</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-display text-terracotta">6</p>
+                            <p class="text-[10px] uppercase tracking-widest text-charcoal/40 mt-1">Ans d'art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 stagger-grid grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="rounded-3xl overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&q=80&w=600"
+                             alt="Artisan joaillier travaillant l'or"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=600"
+                             alt="Détail d'un bijou artisanal"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-[3/4] col-span-2 mt-4">
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=80&w=1200"
+                             alt="Atelier de joaillerie parisien"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                             style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL RULE -->
+    <div class="container mx-auto px-6">
+        <div class="hr-diamond text-terracotta text-[8px]">◆</div>
+    </div>
+
+    <!-- LES PIÈCES -->
+    <section id="pieces" class="py-28 lg:py-40 px-6 lg:px-16 bg-cream">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6" data-aos="fade-up">
+                <div>
+                    <span class="inline-block bg-forest/10 text-forest px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-4">Édition 2024</span>
+                    <h2 class="text-4xl md:text-6xl font-display">Les Pièces</h2>
+                </div>
+                <p class="text-charcoal/40 text-sm max-w-sm font-light leading-relaxed">
+                    Chaque création existe en exemplaire unique ou en série très limitée. Quand elle est partie, elle est partie.
+                </p>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Product 1 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&q=80&w=700"
+                             alt="Bague sculpture organique en or"
+                             class="product-image w-full h-full object-cover">
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Pièce unique
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Bague « Écorce »</h3>
+                            <p class="text-charcoal/40 text-xs">Or jaune 18k · Citrine brute</p>
+                        </div>
+                        <span class="text-terracotta font-medium">890 €</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=700"
+                             alt="Collier chaîne sculptée"
+                             class="product-image w-full h-full object-cover">
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Série limitée — 3/8
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Collier « Flux »</h3>
+                            <p class="text-charcoal/40 text-xs">Or rose 18k · Maillons sculptés</p>
+                        </div>
+                        <span class="text-terracotta font-medium">1 450 €</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=1000" alt="Bague Érosion" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0">
+                             
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Pièce unique
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Pendants « Dualité »</h3>
+                            <p class="text-charcoal/40 text-xs">Or blanc 18k · Perles baroques</p>
+                        </div>
+                        <span class="text-terracotta font-medium">1 120 €</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=700"
+                             alt="Bracelet manchette texturé"
+                             class="product-image w-full h-full object-cover">
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Série limitée — 5/5
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Manchette « Strate »</h3>
+                            <p class="text-charcoal/40 text-xs">Vermeil · Texture martelée</p>
+                        </div>
+                        <span class="text-terracotta font-medium">680 €</span>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=700"
+                             alt="Bague architecturale saphir"
+                             class="product-image w-full h-full object-cover">
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Haute joaillerie
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Bague « Monolithe »</h3>
+                            <p class="text-charcoal/40 text-xs">Or 18k · Saphir taille coussin</p>
+                        </div>
+                        <span class="text-terracotta font-medium">4 200 €</span>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-wrap group cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden rounded-2xl bg-sand aspect-[3/4] mb-5">
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&q=80&w=700"
+                             alt="Chaîne fine pendentif"
+                             class="product-image w-full h-full object-cover">
+                        <div class="product-tag absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-[10px] uppercase tracking-widest">
+                            Pièce unique
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1">Pendentif « Éclat »</h3>
+                            <p class="text-charcoal/40 text-xs">Or jaune · Diamant brut 0.8ct</p>
+                        </div>
+                        <span class="text-terracotta font-medium">2 750 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16" data-aos="fade-up">
+                <a href="#" class="inline-flex items-center gap-3 bg-charcoal text-cream px-10 py-4 rounded-full text-[11px] uppercase tracking-[0.2em] hover:bg-terracotta transition-colors duration-400">
+                    <span>Voir toute la collection</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LARGE STATEMENT -->
+    <section class="py-32 lg:py-44 px-6 lg:px-16 bg-forest text-cream relative overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-terracotta/10 organic-blob blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-cream/5 organic-blob blur-3xl" style="animation-delay: -4s;"></div>
+
+        <div class="container mx-auto relative z-10">
+            <blockquote class="max-w-5xl mx-auto text-center" data-aos="fade-up">
+                <p class="text-3xl md:text-5xl lg:text-6xl font-display italic leading-[1.2] mb-10">
+                    "Je ne crée pas des bijoux pour décorer. Je crée des fragments d'émotion que l'on porte sur soi."
+                </p>
+                <footer class="flex items-center justify-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100&h=100"
+                         alt="Portrait Camille Renoir"
+                         class="w-14 h-14 rounded-full object-cover border-2 border-cream/20">
+                    <div class="text-left">
+                        <p class="text-sm font-medium tracking-wider">Camille Renoir</p>
+                        <p class="text-cream/40 text-[10px] uppercase tracking-[0.3em]">Fondatrice & Créatrice</p>
+                    </div>
+                </footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- L'ATELIER -->
+    <section id="atelier" class="py-28 lg:py-40 px-6 lg:px-16">
+        <div class="container mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block bg-terracotta/10 text-terracotta px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-4">Le processus</span>
+                <h2 class="text-4xl md:text-6xl font-display">De l'esquisse<br><span class="italic">à votre peau.</span></h2>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="grid md:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-sand flex items-center justify-center text-terracotta font-display text-2xl group-hover:bg-terracotta group-hover:text-white transition-all duration-400">
+                        01
+                    </div>
+                    <h3 class="font-display text-xl mb-3">Rencontre</h3>
+                    <p class="text-charcoal/40 text-sm font-light leading-relaxed">
+                        On échange sur votre vision, vos envies, l'histoire que vous voulez porter. Autour d'un café, sans pression.
+                    </p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="250">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-sand flex items-center justify-center text-terracotta font-display text-2xl group-hover:bg-terracotta group-hover:text-white transition-all duration-400">
+                        02
+                    </div>
+                    <h3 class="font-display text-xl mb-3">Esquisse</h3>
+                    <p class="text-charcoal/40 text-sm font-light leading-relaxed">
+                        Dessins à la main, recherche de pierres, choix des matières. On itère ensemble jusqu'au design parfait.
+                    </p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-sand flex items-center justify-center text-terracotta font-display text-2xl group-hover:bg-terracotta group-hover:text-white transition-all duration-400">
+                        03
+                    </div>
+                    <h3 class="font-display text-xl mb-3">Création</h3>
+                    <p class="text-charcoal/40 text-sm font-light leading-relaxed">
+                        4 à 6 semaines de travail artisanal. Fonte, ciselure, sertissage, polissage. Chaque étape à la main.
+                    </p>
+                </div>
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="550">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-sand flex items-center justify-center text-terracotta font-display text-2xl group-hover:bg-terracotta group-hover:text-white transition-all duration-400">
+                        04
+                    </div>
+                    <h3 class="font-display text-xl mb-3">Révélation</h3>
+                    <p class="text-charcoal/40 text-sm font-light leading-relaxed">
+                        La pièce vous est présentée dans notre atelier. Moment d'émotion garanti. Emballage fait main, certificat d'authenticité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-28 lg:py-36 px-6 lg:px-16 bg-sand/50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block bg-terracotta/10 text-terracotta px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-4">Témoignages</span>
+                <h2 class="text-4xl md:text-5xl font-display">Ce qu'elles en disent.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="testi-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span>
+                    </div>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6 font-light italic">
+                        "J'ai commandé une bague de fiançailles sur-mesure. Le processus était magique — Camille a su capturer exactement ce que j'avais en tête. Ma fiancée a pleuré en la découvrant."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/80?u=42" alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="text-sm font-medium">Thomas R.</p>
+                            <p class="text-charcoal/30 text-[10px] uppercase tracking-widest">Bague sur-mesure</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="250">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span>
+                    </div>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6 font-light italic">
+                        "Des bijoux qu'on ne voit nulle part ailleurs. La manchette Strate ne quitte plus mon poignet depuis 2 ans. Elle vieillit magnifiquement, comme une seconde peau."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/80?u=91" alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="text-sm font-medium">Marine D.</p>
+                            <p class="text-charcoal/30 text-[10px] uppercase tracking-widest">Collection Strate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span><span class="text-terracotta">★</span>
+                    </div>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6 font-light italic">
+                        "L'expérience atelier est inoubliable. Voir sa pièce prendre forme sous les mains de l'artisan, c'est comprendre pourquoi le fait-main a autant de valeur. Merci Velora."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/80?u=66" alt="" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="text-sm font-medium">Sophie L.</p>
+                            <p class="text-charcoal/30 text-[10px] uppercase tracking-widest">Pendentif Éclat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENGAGEMENTS -->
+    <section class="py-24 px-6 lg:px-16">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl mb-4">🌿</div>
+                    <h4 class="font-display text-lg mb-2">Or Recyclé</h4>
+                    <p class="text-charcoal/40 text-xs leading-relaxed font-light">100% de notre or provient de filières de recyclage certifiées RJC.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl mb-4">✋</div>
+                    <h4 class="font-display text-lg mb-2">Fait Main</h4>
+                    <p class="text-charcoal/40 text-xs leading-relaxed font-light">Aucune machine, aucun moule industriel. Chaque pièce est unique.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl mb-4">💎</div>
+                    <h4 class="font-display text-lg mb-2">Pierres Éthiques</h4>
+                    <p class="text-charcoal/40 text-xs leading-relaxed font-light">Traçabilité complète. Pierres certifiées, sourcées de mines responsables.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl mb-4">♾️</div>
+                    <h4 class="font-display text-lg mb-2">Garantie à Vie</h4>
+                    <p class="text-charcoal/40 text-xs leading-relaxed font-light">Entretien, polissage et petites réparations offerts à vie sur chaque création.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 px-6 lg:px-16 bg-sand/30">
+        <div class="container mx-auto max-w-3xl">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block bg-terracotta/10 text-terracotta px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-4">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-display">Questions courantes</h2>
+            </div>
+
+            <div class="space-y-3">
+                <details class="group bg-white rounded-xl p-6 cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <summary class="flex justify-between items-center list-none text-base font-medium">
+                        <span>Comment fonctionne la création sur-mesure ?</span>
+                        <svg class="w-5 h-5 text-terracotta group-open:rotate-45 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+                    </summary>
+                    <p class="mt-4 text-charcoal/50 text-sm leading-relaxed font-light">
+                        Tout commence par un rendez-vous (en atelier ou en visio). On échange sur votre projet, je dessine plusieurs propositions, on choisit les matériaux ensemble, puis je façonne votre pièce en 4 à 6 semaines. Vous recevez des photos à chaque étape.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-xl p-6 cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <summary class="flex justify-between items-center list-none text-base font-medium">
+                        <span>Livrez-vous en dehors de la France ?</span>
+                        <svg class="w-5 h-5 text-terracotta group-open:rotate-45 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+                    </summary>
+                    <p class="mt-4 text-charcoal/50 text-sm leading-relaxed font-light">
+                        Oui, nous livrons dans le monde entier via un transporteur spécialisé en objets de valeur. Chaque envoi est assuré à 100% de sa valeur. Livraison offerte en France, forfait de 25€ en Europe, 45€ pour le reste du monde.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-xl p-6 cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <summary class="flex justify-between items-center list-none text-base font-medium">
+                        <span>Puis-je visiter l'atelier ?</span>
+                        <svg class="w-5 h-5 text-terracotta group-open:rotate-45 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+                    </summary>
+                    <p class="mt-4 text-charcoal/50 text-sm leading-relaxed font-light">
+                        Absolument ! L'atelier est ouvert sur rendez-vous du mardi au samedi. C'est même le meilleur moyen de découvrir les pièces, de les essayer et de comprendre notre savoir-faire. Prenez rendez-vous ci-dessous.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-xl p-6 cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <summary class="flex justify-between items-center list-none text-base font-medium">
+                        <span>Proposez-vous des facilités de paiement ?</span>
+                        <svg class="w-5 h-5 text-terracotta group-open:rotate-45 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+                    </summary>
+                    <p class="mt-4 text-charcoal/50 text-sm leading-relaxed font-light">
+                        Oui, nous proposons le paiement en 2, 3 ou 4 fois sans frais pour tout achat supérieur à 500€. Pour les créations haute joaillerie, un échéancier personnalisé peut être mis en place.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / RENDEZ-VOUS -->
+    <section id="rendez-vous" class="py-28 lg:py-40 px-6 lg:px-16 bg-charcoal text-cream relative overflow-hidden">
+        <div class="absolute top-20 left-10 w-80 h-80 bg-terracotta/5 organic-blob blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-60 h-60 bg-forest/10 organic-blob blur-3xl" style="animation-delay: -3s;"></div>
+
+        <div class="container mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div data-aos="fade-right">
+                    <span class="inline-block bg-terracotta/20 text-terracotta px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] mb-6">Contact</span>
+                    <h2 class="text-4xl md:text-6xl font-display mb-6 leading-[1.05]">
+                        On se<br><span class="italic text-terracotta">rencontre ?</span>
+                    </h2>
+                    <p class="text-cream/40 mb-10 font-light leading-relaxed">
+                        Que vous ayez un projet précis ou une simple curiosité, je serai ravie d'échanger avec vous. Rendez-vous à l'atelier ou en visio — comme vous préférez.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium mb-1">L'Atelier</p>
+                                <p class="text-cream/40 text-sm font-light">14 Rue Oberkampf, 75011 Paris</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium mb-1">Horaires</p>
+                                <p class="text-cream/40 text-sm font-light">Mar — Sam · 10h — 19h<br>Sur rendez-vous le dimanche</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium mb-1">Email</p>
+                                <p class="text-cream/40 text-sm font-light">hello@velora-paris.fr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left" data-aos-delay="200">
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Prénom"
+                                   class="bg-cream/5 border border-cream/10 rounded-xl p-4 text-cream text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-cream/20">
+                            <input type="text" placeholder="Nom"
+                                   class="bg-cream/5 border border-cream/10 rounded-xl p-4 text-cream text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-cream/20">
+                        </div>
+                        <input type="email" placeholder="Email"
+                               class="w-full bg-cream/5 border border-cream/10 rounded-xl p-4 text-cream text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-cream/20">
+                        <input type="tel" placeholder="Téléphone (optionnel)"
+                               class="w-full bg-cream/5 border border-cream/10 rounded-xl p-4 text-cream text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-cream/20">
+                        <select class="w-full bg-charcoal border border-cream/10 rounded-xl p-4 text-cream/40 text-sm focus:outline-none focus:border-terracotta transition-colors">
+                            <option>Quel est votre projet ?</option>
+                            <option>Je souhaite acheter une pièce existante</option>
+                            <option>Création sur-mesure</option>
+                            <option>Bague de fiançailles / mariage</option>
+                            <option>Transformation d'un bijou ancien</option>
+                            <option>Simple curiosité / visite atelier</option>
+                        </select>
+                        <textarea rows="4" placeholder="Racontez-moi votre projet, vos envies, votre budget…"
+                                  class="w-full bg-cream/5 border border-cream/10 rounded-xl p-4 text-cream text-sm focus:outline-none focus:border-terracotta transition-colors placeholder:text-cream/20 resize-none"></textarea>
+                        <button type="submit" class="w-full bg-terracotta text-white py-4 rounded-xl text-sm uppercase tracking-[0.2em] font-medium hover:bg-burnt transition-colors duration-300">
+                            Envoyer ma demande
+                        </button>
+                        <p class="text-cream/20 text-[10px] text-center">Réponse sous 24h · Sans engagement</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM FEED -->
+    <section class="py-20 px-6 lg:px-16 bg-cream">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                <div>
+                    <h3 class="font-display text-2xl">L'atelier au quotidien</h3>
+                    <p class="text-charcoal/40 text-sm font-light">Suivez les coulisses sur Instagram</p>
+                </div>
+                <a href="#" class="flex items-center gap-2 text-terracotta text-sm mt-4 md:mt-0 hover:underline">
+                    @velora.paris
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden group cursor-pointer hidden lg:block">
+                    <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&q=80&w=400"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal text-cream pt-20 pb-8 px-6 lg:px-16">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-12 gap-12 mb-16">
+                <div class="md:col-span-5">
+                    <p class="text-3xl font-display tracking-[0.15em] uppercase mb-4">Velora</p>
+                    <p class="text-cream/30 text-sm font-light leading-relaxed max-w-sm mb-8">
+                        Bijoux d'art contemporain façonnés à la main dans notre atelier parisien. Chaque pièce est une sculpture à porter — unique, engagée, éternelle.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center hover:bg-terracotta transition-colors duration-300" aria-label="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center hover:bg-terracotta transition-colors duration-300" aria-label="Pinterest">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/5 flex items-center justify-center hover:bg-terracotta transition-colors duration-300" aria-label="TikTok">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.16V11.7a4.83 4.83 0 01-3.77-1.24V6.69h3.77z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 md:col-start-7">
+                    <h5 class="text-terracotta text-[10px] uppercase tracking-[0.3em] mb-5">Explorer</h5>
+                    <ul class="space-y-3 text-cream/40 text-sm font-light">
+                        <li><a href="#" class="hover:text-cream transition-colors">Collections</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">Sur-mesure</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">L'Atelier</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">Notre histoire</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h5 class="text-terracotta text-[10px] uppercase tracking-[0.3em] mb-5">Infos</h5>
+                    <ul class="space-y-3 text-cream/40 text-sm font-light">
+                        <li><a href="#" class="hover:text-cream transition-colors">Guide des tailles</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">Entretien bijoux</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">Livraison & retours</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h5 class="text-terracotta text-[10px] uppercase tracking-[0.3em] mb-5">Newsletter</h5>
+                    <p class="text-cream/30 text-sm font-light mb-4">Nouvelles pièces, coulisses de l'atelier et invitations privées.</p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="votre@email.fr"
+                               class="flex-1 bg-cream/5 border border-cream/10 rounded-full px-4 py-3 text-cream text-sm focus:outline-none focus:border-terracotta placeholder:text-cream/20">
+                        <button type="submit" class="bg-terracotta text-white px-5 py-3 rounded-full text-sm hover:bg-burnt transition-colors" aria-label="S'inscrire">
+                            →
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="pt-8 border-t border-cream/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-cream/20 text-[10px] uppercase tracking-[0.15em]">
+                    © 2024 Velora Paris · Tous droits réservés
+                </p>
+                <div class="flex gap-6 text-cream/20 text-[10px] uppercase tracking-[0.15em]">
+                    <a href="#" class="hover:text-cream/50 transition-colors">Mentions légales</a>
+                    <a href="#" class="hover:text-cream/50 transition-colors">Confidentialité</a>
+                    <a href="#" class="hover:text-cream/50 transition-colors">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS
+        AOS.init({
+            duration: 900,
+            once: true,
+            easing: 'ease-out-cubic',
+            offset: 80
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        if (cursor) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+            });
+
+            const hoverTargets = document.querySelectorAll('a, button, .product-wrap, details, input, select, textarea');
+            hoverTargets.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+            });
+        }
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        let menuOpen = false;
+
+        mobileToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            const icon = document.getElementById('menuIcon');
+            if (menuOpen) {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 18h16"/>';
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                document.getElementById('menuIcon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 18h16"/>';
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Nav style on scroll
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.mixBlendMode = 'normal';
+                nav.style.background = 'rgba(44, 44, 44, 0.9)';
+                nav.style.backdropFilter = 'blur(20px)';
+            } else {
+                nav.style.mixBlendMode = 'difference';
+                nav.style.background = 'transparent';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+
+        // Line grow animation on scroll
+        const lineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.line-grow').forEach(line => lineObserver.observe(line));
+    </script>
+</body>
+</html>
